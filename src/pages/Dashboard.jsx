@@ -1,7 +1,10 @@
+// Import React hooks and Card component
 import { useState, useEffect } from "react";
 import Card from "../component/Card";
 
 const Dashboard = () => {
+
+  // State for animated numbers in cards
   const [animatedValues, setAnimatedValues] = useState({
     jobs: 0,
     applications: 0,
@@ -9,26 +12,34 @@ const Dashboard = () => {
     cases: 0
   });
 
+  // Target values for animation
   const targetValues = {
     jobs: 10,
-    applications: 25,
+    applications: 20,
     reports: 8,
     cases: 5
   };
 
+  // Animate numbers using interval
   useEffect(() => {
     const interval = setInterval(() => {
+
+      // Increment values gradually until reaching target
       setAnimatedValues(prev => ({
         jobs: prev.jobs < targetValues.jobs ? prev.jobs + 1 : targetValues.jobs,
         applications: prev.applications < targetValues.applications ? prev.applications + 1 : targetValues.applications,
         reports: prev.reports < targetValues.reports ? prev.reports + 1 : targetValues.reports,
         cases: prev.cases < targetValues.cases ? prev.cases + 1 : targetValues.cases
       }));
-    }, 100);
 
+    }, 100); // speed of animation
+
+    // Cleanup interval on unmount
     return () => clearInterval(interval);
+
   }, [targetValues.applications, targetValues.cases, targetValues.jobs, targetValues.reports]);
 
+  // Recent activity data
   const activities = [
     { icon: "👤", text: "New job application received", time: "2 min ago", color: "blue" },
     { icon: "🚨", text: "Crime report status updated", time: "15 min ago", color: "red" },
@@ -36,6 +47,7 @@ const Dashboard = () => {
     { icon: "✅", text: "Application moved to interview", time: "2 hours ago", color: "purple" }
   ];
 
+  // Quick stats data
   const stats = [
     { label: "Open Positions", value: 7, percentage: 70, color: "blue" },
     { label: "Pending Applications", value: 12, percentage: 48, color: "green" },
@@ -44,8 +56,10 @@ const Dashboard = () => {
   ];
 
   return (
+    // Main container
     <div className="space-y-8 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      {/* Header Section */}
+
+      {/* ================= HEADER ================= */}
       <div className="text-center lg:text-left">
         <h1 className="text-4xl lg:text-5xl font-bold text-gray-900 mb-2 animate-fade-in">
           Dashboard Overview
@@ -55,47 +69,40 @@ const Dashboard = () => {
         </p>
       </div>
 
-      {/* Stats Cards Grid */}
+      {/* ================= STATS CARDS ================= */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+
+        {/* Card 1 */}
         <div className="animate-slide-up" style={{ animationDelay: '0.1s' }}>
-          <Card
-            title="Total Jobs"
-            value={animatedValues.jobs}
-            icon="💼"
-            color="blue"
-          />
+          <Card title="Total Jobs" value={animatedValues.jobs} icon="💼" color="blue" />
         </div>
+
+        {/* Card 2 */}
         <div className="animate-slide-up" style={{ animationDelay: '0.2s' }}>
-          <Card
-            title="Applications"
-            value={animatedValues.applications}
-            icon="📄"
-            color="green"
-          />
+          <Card title="Applications" value={animatedValues.applications} icon="📄" color="green" />
         </div>
+
+        {/* Card 3 */}
         <div className="animate-slide-up" style={{ animationDelay: '0.3s' }}>
-          <Card
-            title="Crime Reports"
-            value={animatedValues.reports}
-            icon="🚨"
-            color="red"
-          />
+          <Card title="Crime Reports" value={animatedValues.reports} icon="🚨" color="red" />
         </div>
+
+        {/* Card 4 */}
         <div className="animate-slide-up" style={{ animationDelay: '0.4s' }}>
-          <Card
-            title="Active Cases"
-            value={animatedValues.cases}
-            icon="🔍"
-            color="purple"
-          />
+          <Card title="Active Cases" value={animatedValues.cases} icon="🔍" color="purple" />
         </div>
+
       </div>
 
-      {/* Main Content Grid */}
+      {/* ================= MAIN GRID ================= */}
       <div className="grid grid-cols-1 xl:grid-cols-3 gap-8">
-        {/* Recent Activities */}
+
+        {/* ===== RECENT ACTIVITIES ===== */}
         <div className="xl:col-span-2 animate-slide-up" style={{ animationDelay: '0.5s' }}>
+
           <div className="bg-white rounded-2xl shadow-xl hover:shadow-2xl transition-all duration-300 border border-gray-100 overflow-hidden">
+
+            {/* Header */}
             <div className="bg-linear-to-r from-blue-600 to-purple-600 p-6">
               <h2 className="text-2xl font-bold text-white flex items-center gap-3">
                 <span className="text-3xl">📈</span>
@@ -104,22 +111,32 @@ const Dashboard = () => {
               <p className="text-blue-100 mt-1">Latest updates and notifications</p>
             </div>
 
+            {/* Activity List */}
             <div className="p-6">
               <div className="space-y-4">
+
+                {/* Loop activities */}
                 {activities.map((activity, index) => (
                   <div
                     key={index}
                     className="flex items-center gap-4 p-4 rounded-xl bg-gray-50 hover:bg-gray-100 transition-all duration-200 cursor-pointer group"
                     style={{ animationDelay: `${0.6 + index * 0.1}s` }}
                   >
+
+                    {/* Icon */}
                     <div className={`w-12 h-12 rounded-full bg-${activity.color}-100 flex items-center justify-center group-hover:scale-110 transition-transform duration-200`}>
                       <span className="text-xl">{activity.icon}</span>
                     </div>
+
+                    {/* Text */}
                     <div className="flex-1">
                       <p className="font-medium text-gray-800">{activity.text}</p>
                       <p className="text-sm text-gray-500">{activity.time}</p>
                     </div>
+
+                    {/* Indicator dot */}
                     <div className="w-2 h-2 bg-gray-300 rounded-full group-hover:bg-blue-500 transition-colors duration-200"></div>
+
                   </div>
                 ))}
               </div>
@@ -127,9 +144,12 @@ const Dashboard = () => {
           </div>
         </div>
 
-        {/* Quick Stats */}
+        {/* ===== QUICK STATS ===== */}
         <div className="animate-slide-up" style={{ animationDelay: '0.7s' }}>
+
           <div className="bg-white rounded-2xl shadow-xl hover:shadow-2xl transition-all duration-300 border border-gray-100 overflow-hidden">
+
+            {/* Header */}
             <div className="bg-linear-to-r from-green-600 to-teal-600 p-6">
               <h2 className="text-2xl font-bold text-white flex items-center gap-3">
                 <span className="text-3xl">📊</span>
@@ -138,14 +158,22 @@ const Dashboard = () => {
               <p className="text-green-100 mt-1">Performance metrics</p>
             </div>
 
+            {/* Stats List */}
             <div className="p-6">
               <div className="space-y-6">
+
                 {stats.map((stat, index) => (
                   <div key={index} className="space-y-2">
+
+                    {/* Label + value */}
                     <div className="flex justify-between items-center">
                       <span className="text-gray-700 font-medium">{stat.label}</span>
-                      <span className={`font-bold text-${stat.color}-600 text-lg`}>{stat.value}</span>
+                      <span className={`font-bold text-${stat.color}-600 text-lg`}>
+                        {stat.value}
+                      </span>
                     </div>
+
+                    {/* Progress bar */}
                     <div className="w-full bg-gray-200 rounded-full h-3 overflow-hidden">
                       <div
                         className={`h-full bg-linear-to-r from-${stat.color}-500 to-${stat.color}-600 rounded-full transition-all duration-1000 ease-out`}
@@ -155,24 +183,36 @@ const Dashboard = () => {
                         }}
                       ></div>
                     </div>
-                    <p className="text-sm text-gray-500">{stat.percentage}% completion</p>
+
+                    {/* Percentage text */}
+                    <p className="text-sm text-gray-500">
+                      {stat.percentage}% completion
+                    </p>
+
                   </div>
                 ))}
+
               </div>
             </div>
           </div>
         </div>
       </div>
 
-      {/* Additional Charts Section */}
+      {/* ================= EXTRA SECTION ================= */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 animate-slide-up" style={{ animationDelay: '0.9s' }}>
+
         {/* Monthly Overview */}
         <div className="bg-white rounded-2xl shadow-xl hover:shadow-2xl transition-all duration-300 border border-gray-100 p-6">
+
           <h3 className="text-xl font-bold text-gray-800 mb-4 flex items-center gap-2">
             <span className="text-2xl">📅</span>
             Monthly Overview
           </h3>
+
+          {/* Overview items */}
           <div className="space-y-4">
+
+            {/* Job postings */}
             <div className="flex items-center justify-between p-3 bg-blue-50 rounded-lg">
               <span className="font-medium text-gray-700">Job Postings</span>
               <div className="flex items-center gap-2">
@@ -182,6 +222,8 @@ const Dashboard = () => {
                 <span className="text-blue-600 font-bold">15</span>
               </div>
             </div>
+
+            {/* Applications */}
             <div className="flex items-center justify-between p-3 bg-green-50 rounded-lg">
               <span className="font-medium text-gray-700">Applications</span>
               <div className="flex items-center gap-2">
@@ -191,6 +233,8 @@ const Dashboard = () => {
                 <span className="text-green-600 font-bold">42</span>
               </div>
             </div>
+
+            {/* Reports */}
             <div className="flex items-center justify-between p-3 bg-red-50 rounded-lg">
               <span className="font-medium text-gray-700">Reports Filed</span>
               <div className="flex items-center gap-2">
@@ -200,39 +244,53 @@ const Dashboard = () => {
                 <span className="text-red-600 font-bold">8</span>
               </div>
             </div>
+
           </div>
         </div>
 
         {/* System Health */}
         <div className="bg-white rounded-2xl shadow-xl hover:shadow-2xl transition-all duration-300 border border-gray-100 p-6">
+
           <h3 className="text-xl font-bold text-gray-800 mb-4 flex items-center gap-2">
             <span className="text-2xl">⚡</span>
             System Health
           </h3>
+
+          {/* Health cards */}
           <div className="grid grid-cols-2 gap-4">
+
+            {/* Server */}
             <div className="text-center p-4 bg-green-50 rounded-xl">
               <div className="text-3xl mb-2">🟢</div>
               <p className="font-semibold text-green-700">Server Status</p>
               <p className="text-sm text-green-600">Online</p>
             </div>
+
+            {/* Database */}
             <div className="text-center p-4 bg-blue-50 rounded-xl">
               <div className="text-3xl mb-2">📊</div>
               <p className="font-semibold text-blue-700">Database</p>
               <p className="text-sm text-blue-600">Healthy</p>
             </div>
+
+            {/* Security */}
             <div className="text-center p-4 bg-purple-50 rounded-xl">
               <div className="text-3xl mb-2">🔒</div>
               <p className="font-semibold text-purple-700">Security</p>
               <p className="text-sm text-purple-600">Protected</p>
             </div>
+
+            {/* Performance */}
             <div className="text-center p-4 bg-orange-50 rounded-xl">
               <div className="text-3xl mb-2">⚡</div>
               <p className="font-semibold text-orange-700">Performance</p>
               <p className="text-sm text-orange-600">Optimal</p>
             </div>
+
           </div>
         </div>
       </div>
+
     </div>
   );
 };
